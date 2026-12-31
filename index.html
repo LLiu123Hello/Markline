@@ -23,7 +23,7 @@
 <div id=choices><button>Yes</button><button>Maybe</button><button>No</button></div>
 <div hidden id=draft><textarea id=reply rows=2 aria-label="Reply to copy"></textarea>
 <button id=copy>Copy reply</button><span id=status role=status></span><p>Paste it in your chat. Nothing is sent automatically.</p></div></section>
-<details><summary>How does the calculation work?</summary><p>Your current grade is the average on all completed work. The final is the only remaining assessment. If it counts for 25%, your completed work counts for 75%.</p><p id=math></p><p>Required scores round up to the next hundredth when needed. Projections are displayed to two decimals. The calculator assumes no bonus marks or rounding by your school.</p></details>
+<details><summary>How does the calculation work?</summary><p>Your current grade is the average on all completed work. The final is the only remaining assessment. If it counts for 25%, your completed work counts for 75%.</p><p id=math></p><p>Required scores round up to the next hundredth when needed. Projections show the unrounded course grade. The calculator assumes no bonus marks or rounding by your school.</p></details>
 <footer>Marks stay in this browser. Sharing sends only the calculator link.<button onclick="print()">Print</button></footer>
 <script>
 const el=id=>document.getElementById(id),defaults=[92,25,90],inputs=[]
@@ -34,7 +34,8 @@ let v=inputs.map(n=>n.valueAsNumber)
 inputs.forEach((n,i)=>el('s'+i).value=v[i])
 if(inputs.some(n=>!n.validity.valid)){el('result').textContent='—';el('msg').textContent='Enter grades from 0 to 100 and a weight from 0.01 to 100, with up to two decimals.';el('rows').replaceChildren();el('projected').textContent='';el('math').textContent='';el('notice').textContent='Check your values';return}
 if(store){try{localStorage.setItem('markline1',JSON.stringify(v));el('notice').textContent='Saved on this device'}catch{el('notice').textContent='Session only'}}
-let [a,w,g]=v.map(x=>Math.round(x*100)),base=a*(10000-w),need=Math.ceil((g*10000-base)/w),finish=x=>(Math.round((base+Math.round(x*100)*w)/10000)/100).toFixed(2)+'%'
+const percent=total=>Number((total/1e6).toFixed(6))+'%'
+let [a,w,g]=v.map(x=>Math.round(x*100)),base=a*(10000-w),need=Math.ceil((g*10000-base)/w),finish=x=>percent(base+Math.round(x*100)*w)
 el('result').textContent=need>10000?'Over 100%':Math.max(0,need)/100+'%'
 el('msg').textContent=need>10000?'A perfect exam gives you '+finish(100)+', below your target.':need<=0?'Even a zero keeps you at or above your target. Check for any exam pass requirement.':'Score at least '+need/100+'% to finish with '+g/100+'% or higher.'
 let trial=el('trial'), score=trial.valueAsNumber
