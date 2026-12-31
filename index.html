@@ -1,12 +1,28 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Markline · Final grade calculator</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="description" content="Find the final exam score you need, then test any exam mark to see your overall grade. Free, no login, and grades stay in your browser."><title>Markline · Final grade calculator</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#f6f6f0;color:#142742;font:16px system-ui,sans-serif;max-width:1060px;padding:0 5% 40px}nav,header,footer,label,.row{display:flex;justify-content:space-between;align-items:center}nav{padding:25px 0;border-bottom:1px solid #dae0dc}b{font-size:23px;letter-spacing:-1px}i{display:inline-block;background:#193dda;color:white;padding:0 8px 3px;border-radius:10px;margin-right:7px}button,input{font:inherit;color:inherit}button{cursor:pointer;background:white;border:1px solid #dce1e3;border-radius:30px;padding:10px 17px;font-weight:600;font-size:14px}button:hover{background:#e7edff}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.055em;line-height:1.06;margin:42px 0 12px}p,footer,details{color:#526278;line-height:1.55}main{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}section{background:white;border-radius:24px;padding:clamp(20px,3vw,34px);border:1px solid #e2e5e6}aside{background:#112953;color:white;border-radius:24px;padding:30px;position:relative;overflow:hidden}aside:before{content:'';position:absolute;top:-120px;right:-110px;border:1px solid #4263a0;width:260px;height:260px;border-radius:50%;box-shadow:0 0 0 25px #112953,0 0 0 26px #365688,0 0 0 51px #112953,0 0 0 52px #294779;pointer-events:none}aside>*{position:relative}small{font-weight:750;font-size:12px;letter-spacing:1.6px;text-transform:uppercase}label{font-weight:600}input[type=number]{width:105px;text-align:right;background:#f4f6fa;border:1px solid #dde3ec;border-radius:10px;padding:10px;font-weight:700;font-size:18px;appearance:textfield}input::-webkit-inner-spin-button{appearance:none}input[type=range]{width:100%;margin:13px 0 23px;accent-color:#224be8;cursor:pointer}output{display:block;color:#c8f587;font-size:clamp(54px,7vw,82px);font-weight:750;letter-spacing:-.06em;margin:8px 0;overflow-wrap:anywhere}aside p{color:#e4edff;margin:0 0 20px}.row{border-top:1px solid #355078;padding:13px 0;font-size:15px}.row strong{color:#c8f587}footer,details{font-size:14px}summary{cursor:pointer;font-weight:650}details{padding:18px 0;border-top:1px solid #dae0dc}footer{gap:10px}#reset{padding:5px 0;border:none;color:#214ada}#notice{font-size:13px} @media(max-width:730px){main{display:flex;flex-direction:column;gap:12px}h1{margin-top:24px}nav{padding:14px 0}main{margin-top:15px}aside{padding:21px}input[type=range]{margin:7px 0 13px}section{padding:16px}p{margin:8px 0}label{font-size:15px}}
+
+#trial{color:#142742;width:94px}#projected{font-size:21px;color:#c8f587;display:block;margin:10px 0}
+#trialSlide{accent-color:#c8f587;margin-bottom:4px}
+#choices{display:flex;flex-wrap:wrap;gap:6px}#choices button{font-size:14px;padding:10px 13px}#choices button[aria-pressed=true]{background:#112953;color:white}
+#feedback{margin-bottom:20px;padding:20px 23px}#feedback p{margin:6px 0 12px;font-size:14px}
+#reply{display:block;width:100%;border:1px solid #bcc5d1;border-radius:10px;padding:12px;font:inherit;color:inherit;margin:12px 0;resize:vertical}
+#copy{background:#193dda;color:white}#status{padding-left:8px;font-size:14px}
+@media(max-width:400px){nav button{font-size:13px;padding:9px}b{font-size:20px}.row{font-size:14px}#feedback{padding:16px}}
+@media print{nav button,#feedback,button,input[type=range]{display:none}aside,aside p,aside output,.row strong,#projected{color:black}aside:before{display:none}}
 </style>
 <nav><b><i>↗</i>Markline</b><button id=share>Share calculator</button></nav>
 <h1>What do I need on my final?</h1>
-<p>Enter your marks to find the minimum exam score for your target grade.</p>
+<p>Use your average on completed work. This assumes only the final exam is left.</p>
 <main><section><div id=fields></div><header><span id=notice>Example marks</span><button id=reset>Reset example</button></header></section>
-<aside aria-live=polite><small>Required on final</small><output id=result></output><p id=msg></p><small>What if I score…</small><div id=rows style="margin-top:12px"></div></aside></main>
+<aside aria-live=polite><small>Required on final</small><output id=result></output><p id=msg></p><label>What if I score (%)<input id=trial type=number min=0 max=100 step=.01 value=85 required inputmode=decimal></label>
+<input id=trialSlide aria-label="Try an exam score" type=range min=0 max=100 step=.01 value=85>
+<strong id=projected></strong><div id=rows style="margin-top:12px"></div></aside></main>
+<section id=feedback><strong>Would you use Markline again?</strong>
+<p>Choose a reply to send back to the person who shared this link. No marks are included.</p>
+<div id=choices><button>Yes</button><button>Maybe</button><button>No</button></div>
+<div hidden id=draft><textarea id=reply rows=2 aria-label="Reply to copy"></textarea>
+<button id=copy>Copy reply</button><span id=status role=status></span><p>Paste it in your chat. Nothing is sent automatically.</p></div></section>
 <details><summary>How does the calculation work?</summary><p>Your current grade is the average on all completed work. The final is the only remaining assessment. If it counts for 25%, your completed work counts for 75%.</p><p id=math></p><p>Required scores round up to the next hundredth when needed. Projections are displayed to two decimals. The calculator assumes no bonus marks or rounding by your school.</p></details>
 <footer>Marks stay in this browser. Sharing sends only the calculator link.<button onclick="print()">Print</button></footer>
 <script>
@@ -16,11 +32,17 @@ if(!Array.isArray(saved)||saved.length!==3||!saved.every(Number.isFinite))saved=
 function update(store=true){
 let v=inputs.map(n=>n.valueAsNumber)
 inputs.forEach((n,i)=>el('s'+i).value=v[i])
-if(inputs.some(n=>!n.validity.valid)){el('result').textContent='—';el('msg').textContent='Enter grades from 0 to 100 and a weight from 0.01 to 100, with up to two decimals.';el('rows').replaceChildren();el('math').textContent='';el('notice').textContent='Check your values';return}
+if(inputs.some(n=>!n.validity.valid)){el('result').textContent='—';el('msg').textContent='Enter grades from 0 to 100 and a weight from 0.01 to 100, with up to two decimals.';el('rows').replaceChildren();el('projected').textContent='';el('math').textContent='';el('notice').textContent='Check your values';return}
 if(store){try{localStorage.setItem('markline1',JSON.stringify(v));el('notice').textContent='Saved on this device'}catch{el('notice').textContent='Session only'}}
-let [a,w,g]=v.map(x=>Math.round(x*100)),base=a*(10000-w),need=Math.ceil((g*10000-base)/w),finish=x=>((base+x*100*w)/1e6).toFixed(2)+'%'
+let [a,w,g]=v.map(x=>Math.round(x*100)),base=a*(10000-w),need=Math.ceil((g*10000-base)/w),finish=x=>(Math.round((base+Math.round(x*100)*w)/10000)/100).toFixed(2)+'%'
 el('result').textContent=need>10000?'Over 100%':Math.max(0,need)/100+'%'
 el('msg').textContent=need>10000?'A perfect exam gives you '+finish(100)+', below your target.':need<=0?'Even a zero keeps you at or above your target. Check for any exam pass requirement.':'Score at least '+need/100+'% to finish with '+g/100+'% or higher.'
+let trial=el('trial'), score=trial.valueAsNumber
+if(trial.validity.valid){
+ el('trialSlide').value=score
+ const total=base+Math.round(score*100)*w
+ el('projected').textContent=finish(score)+' overall · '+(total>=g*10000?'Target met':'Below target')
+}else el('projected').textContent='Enter 0–100 with up to two decimals.'
 el('rows').innerHTML=[70,80,90,100].map(x=>'<div class=row><span>'+x+'% on exam</span><strong>'+finish(x)+' overall</strong></div>').join('')
 el('math').textContent='Required exam score = ('+g/100+' × 100 − '+a/100+' × '+(10000-w)/100+') ÷ '+w/100+'.'
 }
@@ -30,7 +52,21 @@ el('fields').insertAdjacentHTML('beforeend','<label>'+title+' (%)<input required
 let n=el('n'+i),s=el('s'+i);inputs.push(n);n.oninput=()=>update();s.oninput=()=>{n.value=+s.value;update()}
 });update(false)}
 init(saved||defaults);if(saved)el('notice').textContent='Restored marks'
-el('reset').onclick=()=>{try{localStorage.removeItem('markline1')}catch{}init(defaults);el('notice').textContent='Example marks'}
+el('reset').onclick=()=>{try{localStorage.removeItem('markline1')}catch{}el('trial').value=85;init(defaults);el('notice').textContent='Example marks'}
 el('share').onclick=async()=>{if(!location.protocol.startsWith('http')){el('share').textContent='Offline copy';return}
 let url=location.origin+location.pathname;try{if(navigator.share)await navigator.share({title:document.title,url});else{await navigator.clipboard.writeText(url);el('share').textContent='Link copied'}}catch(e){if(e.name!='AbortError')prompt('Calculator link',url)}}
+el('trial').oninput=()=>update(false)
+el('trialSlide').oninput=()=>{el('trial').value=el('trialSlide').value;update(false)}
+const replies=['Yes, I’d use Markline again.','Maybe. I’d use Markline again if…','I wouldn’t use Markline again because…']
+const choices=Array.from(el('choices').querySelectorAll('button'))
+choices.forEach((button,i)=>button.onclick=()=>{
+ choices.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+ el('draft').hidden=false
+ el('status').textContent=''
+ el('reply').value=replies[i]
+})
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(el('reply').value);el('status').textContent='Copied'}
+ catch{el('reply').select();el('status').textContent='Select Copy'}
+}
 </script></html>
