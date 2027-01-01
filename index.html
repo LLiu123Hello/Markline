@@ -1,4 +1,9 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="description" content="Find the final exam score you need, then test any exam mark to see your overall grade. Free, no login, and grades stay in your browser."><title>Markline · Final grade calculator</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="description" content="Calculate weighted grades, track multiple courses and see what you need on your final exam. Free, no login, and grades stay in your browser."><title>Final Exam &amp; Weighted Grade Calculator | Markline</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201254%201254%22%3E%3Crect%20width%3D%221254%22%20height%3D%221254%22%20rx%3D%22272%22%20fill%3D%22%23092450%22/%3E%3Cpath%20fill%3D%22%23c8f587%22%20d%3D%22M280%20922V422H410L606%20636%20847%20400%20792%20345H987V533L933%20479%20891%20522V922H772V641L595%20822%20406%20614V922Z%22/%3E%3C/svg%3E">
+<link rel="canonical" href="https://lliu123hello.github.io/Markline/">
+<meta property="og:title" content="Markline | What do I need on my final?">
+<meta property="og:description" content="Calculate weighted grades, track courses and try different final exam scores. Free, no login.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://lliu123hello.github.io/Markline/">
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#f6f6f0;color:#142742;font:16px system-ui,sans-serif;max-width:1060px;padding:0 5% 40px}nav,header,footer,label,.row{display:flex;justify-content:space-between;align-items:center}nav{padding:25px 0;border-bottom:1px solid #dae0dc}b{font-size:23px;letter-spacing:-1px}i{display:inline-block;background:#193dda;color:white;padding:0 8px 3px;border-radius:10px;margin-right:7px}button,input{font:inherit;color:inherit}button{cursor:pointer;background:white;border:1px solid #dce1e3;border-radius:30px;padding:10px 17px;font-weight:600;font-size:14px}button:hover{background:#e7edff}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.055em;line-height:1.06;margin:42px 0 12px}p,footer,details{color:#526278;line-height:1.55}main{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}section{background:white;border-radius:24px;padding:clamp(20px,3vw,34px);border:1px solid #e2e5e6}aside{background:#112953;color:white;border-radius:24px;padding:30px;position:relative;overflow:hidden}aside:before{content:'';position:absolute;top:-120px;right:-110px;border:1px solid #4263a0;width:260px;height:260px;border-radius:50%;box-shadow:0 0 0 25px #112953,0 0 0 26px #365688,0 0 0 51px #112953,0 0 0 52px #294779;pointer-events:none}aside>*{position:relative}small{font-weight:750;font-size:12px;letter-spacing:1.6px;text-transform:uppercase}label{font-weight:600}input[type=number]{width:105px;text-align:right;background:#f4f6fa;border:1px solid #dde3ec;border-radius:10px;padding:10px;font-weight:700;font-size:18px;appearance:textfield}input::-webkit-inner-spin-button{appearance:none}input[type=range]{width:100%;margin:13px 0 23px;accent-color:#224be8;cursor:pointer}output{display:block;color:#c8f587;font-size:clamp(54px,7vw,82px);font-weight:750;letter-spacing:-.06em;margin:8px 0;overflow-wrap:anywhere}aside p{color:#e4edff;margin:0 0 20px}.row{border-top:1px solid #355078;padding:13px 0;font-size:15px}.row strong{color:#c8f587}footer,details{font-size:14px}summary{cursor:pointer;font-weight:650}details{padding:18px 0;border-top:1px solid #dae0dc}footer{gap:10px}#reset{padding:5px 0;border:none;color:#214ada}#notice{font-size:13px} @media(max-width:730px){main{display:flex;flex-direction:column;gap:12px}h1{margin-top:24px}nav{padding:14px 0}main{margin-top:15px}aside{padding:21px}input[type=range]{margin:7px 0 13px}section{padding:16px}p{margin:8px 0}label{font-size:15px}}
 
@@ -10,20 +15,51 @@
 #copy{background:#193dda;color:white}#status{padding-left:8px;font-size:14px}
 @media(max-width:400px){nav button{font-size:13px;padding:9px}b{font-size:20px}.row{font-size:14px}#feedback{padding:16px}}
 @media print{nav button,#feedback,button,input[type=range]{display:none}aside,aside p,aside output,.row strong,#projected{color:black}aside:before{display:none}}
+
+[hidden]{display:none!important}b{display:flex;align-items:center;gap:9px}
+.tabs{display:flex;gap:4px;padding:4px;background:#e6eae9;border-radius:26px;width:fit-content;margin:24px 0}
+.tabs button{background:none;border:0}.tabs button[aria-pressed=true],.primary{background:#112953;color:white}
+.primary:hover{background:#234477}h1{margin-top:20px}h2{margin:0 0 15px;letter-spacing:-.04em;font-size:30px}
+#tracker{margin-bottom:22px}.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#courseList{margin:0 0 15px}#courseList button{overflow-wrap:anywhere;max-width:100%}
+#courseList [aria-pressed=true]{background:#c8f587;border-color:#a2d26a}
+#tracker input{font:inherit;color:#112953;border:1px solid #d6dfeb;border-radius:9px;padding:11px;background:#f6f9fc;min-width:0;width:100%}
+#courseName{flex:1;max-width:330px}#tracker label{gap:10px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) 19% 19% 40px;gap:8px;margin:9px 0;align-items:center}
+.entry button{padding:8px;font-size:18px}.labels{font-size:14px;color:#526278;margin-top:20px}
+.stats{background:#112953;color:white;display:flex;flex-wrap:wrap;gap:22px;padding:22px;border-radius:16px;margin-top:19px}
+.stats strong{display:block;color:#c8f587;font-size:30px;letter-spacing:-1px}#explain{margin:10px 0}#storage{font-size:14px}
+@media(max-width:520px){.entry{grid-template-columns:minmax(0,1fr) 23% 23% 32px;gap:4px}#tracker input{padding:10px 4px}.labels{font-size:12px}.tabs button{padding:11px 12px}.stats{gap:14px}.stats strong{font-size:24px}#tracker{padding:13px}nav img{width:32px;height:32px}}
 </style>
-<nav><b><i>↗</i>Markline</b><button id=share>Share calculator</button></nav>
+<nav><b><img width="41" height="41" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201254%201254%22%3E%3Crect%20width%3D%221254%22%20height%3D%221254%22%20rx%3D%22272%22%20fill%3D%22%23092450%22/%3E%3Cpath%20fill%3D%22%23c8f587%22%20d%3D%22M280%20922V422H410L606%20636%20847%20400%20792%20345H987V533L933%20479%20891%20522V922H772V641L595%20822%20406%20614V922Z%22/%3E%3C/svg%3E">Markline</b><button id=share>Share calculator</button></nav>
+<div class=tabs><button id=finalTab aria-pressed=true>Final exam</button><button id=weightTab aria-pressed=false>Weighted grades</button></div>
+<section id=tracker hidden>
+<h2>Weighted grade calculator</h2>
+<div id=courseList class=bar></div>
+<label>Course name <input id=courseName maxlength=38 placeholder="e.g. Physics"></label>
+<p>Use each assessment’s share of the whole course. Leave scores blank for upcoming work. Your average counts only graded work.</p>
+<div class="entry labels"><span>Assessment</span><span>Score %</span><span>Weight %</span></div>
+<div id=entries></div>
+<div class=bar><button id=addRow>+ Assessment</button><button id=clearRows>Clear rows</button><button id=deleteCourse>Delete course</button></div>
+<div class=stats aria-live=polite><div>Current average<strong id=avg></strong></div><div>Graded weight<strong id=graded></strong></div><div>Remaining<strong id=left></strong></div></div>
+<p id=explain role=status></p><button class=primary id=transfer>Use in final calculator →</button>
+<p id=storage></p>
+<details><summary>How do weighted grades work?</summary><p>Multiply each score by its weight, add those products and divide by the total graded weight. For example, 80% on a test worth 20% and 90% on a project worth 30% give you (80 × 20 + 90 × 30) ÷ 50 = 86%. The other 50% is still open.</p></details>
+</section>
+<div id=finalPanel>
 <h1>What do I need on my final?</h1>
 <p>Use your average on completed work. This assumes only the final exam is left.</p>
 <main><section><div id=fields></div><header><span id=notice>Example marks</span><button id=reset>Reset example</button></header></section>
 <aside aria-live=polite><small>Required on final</small><output id=result></output><p id=msg></p><label>What if I score (%)<input id=trial type=number min=0 max=100 step=.01 value=85 required inputmode=decimal></label>
 <input id=trialSlide aria-label="Try an exam score" type=range min=0 max=100 step=.01 value=85>
-<strong id=projected></strong><div id=rows style="margin-top:12px"></div></aside></main>
+<strong id=projected></strong><div id=rows style="margin-top:12px"></div></aside></main></div>
 <section id=feedback><strong>Would you use Markline again?</strong>
 <p>Choose a reply to send back to the person who shared this link. No marks are included.</p>
 <div id=choices><button>Yes</button><button>Maybe</button><button>No</button></div>
 <div hidden id=draft><textarea id=reply rows=2 aria-label="Reply to copy"></textarea>
 <button id=copy>Copy reply</button><span id=status role=status></span><p>Paste it in your chat. Nothing is sent automatically.</p></div></section>
-<details><summary>How does the calculation work?</summary><p>Your current grade is the average on all completed work. The final is the only remaining assessment. If it counts for 25%, your completed work counts for 75%.</p><p id=math></p><p>Required scores round up to the next hundredth when needed. Projections show the unrounded course grade. The calculator assumes no bonus marks or rounding by your school.</p></details>
+<details id=formula><summary>How does the calculation work?</summary><p>Your current grade is the average on all completed work. The final is the only remaining assessment. If it counts for 25%, your completed work counts for 75%.</p><p id=math></p><p>Required scores round up to the next hundredth when needed. Projections show the unrounded course grade. The calculator assumes no bonus marks or rounding by your school.</p></details>
+<details id=privacy><summary>Privacy and usage statistics</summary><p>Grades and course names stay in this browser. Anyone using this browser profile can see them. Use Reset example and delete saved courses to remove them. The share button only sends a link.</p><p id=tracking>Usage tracking is off. Markline sends no analytics events.</p><button hidden id=consent>Allow anonymous usage counts</button></details>
 <footer>Marks stay in this browser. Sharing sends only the calculator link.<button onclick="print()">Print</button></footer>
 <script>
 const el=id=>document.getElementById(id),defaults=[92,25,90],inputs=[]
@@ -54,8 +90,8 @@ let n=el('n'+i),s=el('s'+i);inputs.push(n);n.oninput=()=>update();s.oninput=()=>
 });update(false)}
 init(saved||defaults);if(saved)el('notice').textContent='Restored marks'
 el('reset').onclick=()=>{try{localStorage.removeItem('markline1')}catch{}el('trial').value=85;init(defaults);el('notice').textContent='Example marks'}
-el('share').onclick=async()=>{if(!location.protocol.startsWith('http')){el('share').textContent='Offline copy';return}
-let url=location.origin+location.pathname;try{if(navigator.share)await navigator.share({title:document.title,url});else{await navigator.clipboard.writeText(url);el('share').textContent='Link copied'}}catch(e){if(e.name!='AbortError')prompt('Calculator link',url)}}
+el('share').onclick=async()=>{countUse('share-click');if(!location.protocol.startsWith('http')){el('share').textContent='Offline copy';return}
+let url=location.origin+location.pathname+'?src=share'+(el('tracker').hidden?'':'#weighted');try{if(navigator.share)await navigator.share({title:document.title,url});else{await navigator.clipboard.writeText(url);el('share').textContent='Link copied'}}catch(e){if(e.name!='AbortError')prompt('Calculator link',url)}}
 el('trial').oninput=()=>update(false)
 el('trialSlide').oninput=()=>{el('trial').value=el('trialSlide').value;update(false)}
 const replies=['Yes, I’d use Markline again.','Maybe. I’d use Markline again if…','I wouldn’t use Markline again because…']
@@ -70,4 +106,124 @@ el('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(el('reply').value);el('status').textContent='Copied'}
  catch{el('reply').select();el('status').textContent='Select Copy'}
 }
+// Empty until the owner connects a GoatCounter dashboard.
+const siteCode=''
+const traffic=new URLSearchParams(location.search).get('src')
+const source=['instagram','share','qr'].includes(traffic)?traffic:'other'
+const seen=new Set()
+let allowed=false
+const enabled=/^[a-z0-9][a-z0-9-]*$/.test(siteCode)&&location.hostname==='lliu123hello.github.io'&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'
+function countUse(action){
+ if(!enabled||!allowed||seen.has(action)||!['visit','weighted-use','final-use','share-click','course-add'].includes(action))return
+ seen.add(action)
+ const params=new URLSearchParams({p:action==='visit'?'/Markline/':action,e:action==='visit'?'0':'1',r:source,rnd:String(Math.random())})
+ const pixel=new Image()
+ pixel.referrerPolicy='no-referrer'
+ pixel.src='https://'+siteCode+'.goatcounter.com/count?'+params
+}
+if(enabled){
+ const consent=el('consent')
+ consent.hidden=false
+ el('tracking').textContent='Optional usage counts send GoatCounter a visit, broad link source and feature clicks. The service receives standard network information including your IP address. No scores, text or full links are sent. Your choice lasts for this page only.'
+ consent.textContent='Allow counts for this visit'
+ consent.onclick=()=>{allowed=!allowed;consent.textContent=allowed?'Stop usage counts':'Allow counts for this visit';countUse('visit')}
+}
+el('finalPanel').addEventListener('input',()=>countUse('final-use'))
+function mode(){
+ const weighted=location.hash==='#weighted'
+ el('tracker').hidden=!weighted
+ el('finalPanel').hidden=el('formula').hidden=weighted
+ el('weightTab').setAttribute('aria-pressed',String(weighted))
+ el('finalTab').setAttribute('aria-pressed',String(!weighted))
+}
+el('finalTab').onclick=()=>{location.hash='final'}
+el('weightTab').onclick=()=>{location.hash='weighted'}
+window.addEventListener('hashchange',mode)
+mode()
+const blank=()=>['','','']
+const key='markline.courses.v1'
+let book
+try{book=JSON.parse(localStorage.getItem(key))}catch{}
+if(!book||!Array.isArray(book.list)||!book.list.length||!Number.isInteger(book.index)||!book.list[book.index]||!book.list.every(c=>c&&typeof c.name==='string'&&Array.isArray(c.rows)&&c.rows.every(r=>Array.isArray(r)&&r.length===3&&r.every(x=>typeof x==='string')))){
+ book={index:0,list:[{name:'Example',rows:[['Test','80','20'],['Project','90','30'],['Final','','50']]}]}
+}
+const current=()=>book.list[book.index]
+function saveBook(){
+ try{localStorage.setItem(key,JSON.stringify(book));el('storage').textContent='Courses saved in this browser.'}
+ catch{el('storage').textContent='Storage unavailable. Changes last only until you reload.'}
+}
+function calculate(rows){
+ let total=0,graded=0,sum=0
+ for(const [name,score,weight] of rows){
+  if(!weight&&!score)continue
+  const w=Math.round(Number(weight)*100),v=Math.round(Number(score)*100)
+  if(!Number.isFinite(w+v)||w<=0||w>10000||v<0||v>10000||Math.abs(weight*100-w)>1e-7||Math.abs(score*100-v)>1e-7)
+   return {error:'Use scores of 0–100 and weights above 0 up to 100, with at most two decimals.'}
+  total+=w
+  if(score!==''){graded+=w;sum+=v*w}
+ }
+ if(total>10000)return {error:'Weights total '+total/100+'%. Reduce them to 100% or less.'}
+ return {total,graded,average:graded?Math.round(sum/graded)/100:null}
+}
+function summary(){
+ let {error,total,graded,average}=calculate(current().rows)
+ if(el('entries').querySelector('input:invalid'))error='Check the highlighted values. Use up to two decimal places.'
+ el('avg').textContent=error||average===null?'—':average+'%'
+ el('graded').textContent=error?'—':graded/100+'%'
+ el('left').textContent=error?'—':(10000-graded)/100+'%'
+ el('transfer').disabled=!!error||!graded||graded===10000
+ el('transfer').hidden=el('transfer').disabled
+ el('explain').textContent=error||(!graded?'Enter at least one score and weight to see your average.':graded===10000?'All 100% of your course is graded.':(total<10000?(10000-total)/100+'% is still unassigned. ':'')+'Use the rounded average and treat all remaining work as one final. This replaces the current exam inputs.')
+}
+function courses(){
+ const list=el('courseList')
+ list.replaceChildren()
+ book.list.forEach((c,i)=>{
+  const b=document.createElement('button')
+  b.textContent=c.name.trim()||'Course '+(i+1)
+  b.setAttribute('aria-pressed',String(i===book.index))
+  b.onclick=()=>{book.index=i;saveBook();render()}
+  list.append(b)
+ })
+ const add=document.createElement('button')
+ add.textContent='+ Course'
+ add.onclick=()=>{book.index=book.list.push({name:'',rows:[blank(),blank()]})-1;saveBook();render();el('courseName').focus();countUse('course-add')}
+ list.append(add)
+}
+function render(){
+ courses()
+ const c=current()
+ el('courseName').value=c.name
+ el('entries').replaceChildren()
+ c.rows.forEach((row,i)=>{
+  const line=document.createElement('div')
+  line.className='entry'
+  row.forEach((value,j)=>{
+   const input=document.createElement('input')
+   input.setAttribute('aria-label',['Assessment','Score','Weight'][j]+' '+(i+1))
+   if(j)Object.assign(input,{type:'number',min:j===1?'0':'0.01',max:'100',step:'0.01',inputMode:'decimal'})
+   else input.maxLength=60
+   input.placeholder=['Item '+(i+1),'—','%'][j]
+   input.value=value
+   input.oninput=()=>{row[j]=input.value;saveBook();summary();if(j)countUse('weighted-use')}
+   line.append(input)
+  })
+  const remove=document.createElement('button')
+  remove.textContent='×';remove.setAttribute('aria-label','Remove row '+(i+1))
+  remove.onclick=()=>{c.rows.splice(i,1);if(!c.rows.length)c.rows.push(blank());saveBook();render()}
+  line.append(remove);el('entries').append(line)
+ })
+ summary()
+}
+el('courseName').oninput=e=>{current().name=e.target.value;courses();saveBook()}
+el('addRow').onclick=()=>{current().rows.push(blank());saveBook();render();el('entries').lastChild.firstChild.focus()}
+el('clearRows').onclick=()=>{if(confirm('Clear all assessments in this course?')){current().rows=[blank(),blank()];saveBook();render()}}
+el('deleteCourse').onclick=()=>{if(confirm('Delete this course and its assessments?')){book.list.splice(book.index,1);if(!book.list.length)book.list.push({name:'',rows:[blank()]});book.index=0;saveBook();render()}}
+el('transfer').onclick=()=>{
+ const {average,graded}=calculate(current().rows)
+ if(average==null||graded>=10000)return
+ init([average,(10000-graded)/100,inputs[2].validity.valid?inputs[2].valueAsNumber:90])
+ update();location.hash='final';mode();window.scrollTo(0,0)
+}
+render()
 </script></html>
