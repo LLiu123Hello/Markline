@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="description" content="Calculate weighted grades, track multiple courses and see what you need on your final exam. Free, no login, and grades stay in your browser."><title>Final Exam &amp; Weighted Grade Calculator | Markline</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="description" content="Find the exam score you need to reach your target grade, calculate weighted grades, and track courses. Free grade calculator, no sign-up required."><title>Free Final Grade &amp; Weighted Grade Calculator | Markline</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201254%201254%22%3E%3Crect%20width%3D%221254%22%20height%3D%221254%22%20rx%3D%22272%22%20fill%3D%22%23092450%22/%3E%3Cpath%20fill%3D%22%23c8f587%22%20d%3D%22M280%20922V422H410L606%20636%20847%20400%20792%20345H987V533L933%20479%20891%20522V922H772V641L595%20822%20406%20614V922Z%22/%3E%3C/svg%3E">
 <link rel="canonical" href="https://lliu123hello.github.io/Markline/">
 <meta property="og:title" content="Markline | What do I need on my final?">
@@ -30,8 +30,11 @@
 .stats{background:#112953;color:white;display:flex;flex-wrap:wrap;gap:22px;padding:22px;border-radius:16px;margin-top:19px}
 .stats strong{display:block;color:#c8f587;font-size:30px;letter-spacing:-1px}#explain{margin:10px 0}#storage{font-size:14px}
 @media(max-width:520px){.entry{grid-template-columns:minmax(0,1fr) 23% 23% 32px;gap:4px}#tracker input{padding:10px 4px}.labels{font-size:12px}.tabs button{padding:11px 12px}.stats{gap:14px}.stats strong{font-size:24px}#tracker{padding:13px}nav img{width:32px;height:32px}}
+
+.guide{margin:26px 0;padding:clamp(18px,4vw,34px);line-height:1.55}.guide h2{margin:0 0 12px}.guide h3{font-size:18px;margin:24px 0 7px}.guide p,.guide ol{margin:8px 0 14px;color:#526278}.guide a{color:#193dda;font-weight:650}.guide .equation{padding:13px 16px;background:#f4f6fa;border-radius:10px;color:#142742;font-weight:600;overflow-wrap:anywhere}.guide table{width:100%;border-collapse:collapse;font-size:14px}.guide th,.guide td{text-align:left;padding:10px;border-bottom:1px solid #dae0dc}.guide th{color:#142742}.usage-optin{margin:12px 0 20px}.usage-optin p{font-size:13px;margin:0 0 8px}
 </style>
 <nav><b><img width="41" height="41" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201254%201254%22%3E%3Crect%20width%3D%221254%22%20height%3D%221254%22%20rx%3D%22272%22%20fill%3D%22%23092450%22/%3E%3Cpath%20fill%3D%22%23c8f587%22%20d%3D%22M280%20922V422H410L606%20636%20847%20400%20792%20345H987V533L933%20479%20891%20522V922H772V641L595%20822%20406%20614V922Z%22/%3E%3C/svg%3E">Markline</b><button id=share>Share calculator</button></nav>
+<noscript><p>Enable JavaScript to use the interactive calculators. The formulas and worked examples below are available without it.</p></noscript>
 <div class=tabs><button id=finalTab aria-pressed=true>Final exam</button><button id=weightTab aria-pressed=false>Weighted grades</button></div>
 <section id=tracker hidden>
 <h2>Weighted grade calculator</h2>
@@ -47,8 +50,8 @@
 <details><summary>How do weighted grades work?</summary><p>Multiply each score by its weight, add those products and divide by the total graded weight. For example, 80% on a test worth 20% and 90% on a project worth 30% give you (80 × 20 + 90 × 30) ÷ 50 = 86%. The other 50% is still open.</p></details>
 </section>
 <div id=finalPanel>
-<h1>What do I need on my final?</h1>
-<p>Use your average on completed work. This assumes only the final exam is left.</p>
+<h1>Final exam grade calculator</h1>
+<p>What do you need on your final? Enter your current grade, final exam weight and target grade to find out. This assumes the final is the only remaining assessment.</p>
 <main><section><div id=fields></div><header><span id=notice>Example marks</span><button id=reset>Reset example</button></header></section>
 <aside aria-live=polite><small>Required on final</small><output id=result></output><p id=msg></p><label>What if I score (%)<input id=trial type=number min=0 max=100 step=.01 value=85 required inputmode=decimal></label>
 <input id=trialSlide aria-label="Try an exam score" type=range min=0 max=100 step=.01 value=85>
@@ -59,7 +62,23 @@
 <div hidden id=draft><textarea id=reply rows=2 aria-label="Reply to copy"></textarea>
 <button id=copy>Copy reply</button><span id=status role=status></span><p>Paste it in your chat. Nothing is sent automatically.</p></div></section>
 <details id=formula><summary>How does the calculation work?</summary><p>Your current grade is the average on all completed work. The final is the only remaining assessment. If it counts for 25%, your completed work counts for 75%.</p><p id=math></p><p>Required scores round up to the next hundredth when needed. Projections show the unrounded course grade. The calculator assumes no bonus marks or rounding by your school.</p></details>
-<details id=privacy><summary>Privacy and usage statistics</summary><p>Grades and course names stay in this browser. Anyone using this browser profile can see them. Use Reset example and delete saved courses to remove them. The share button only sends a link.</p><p id=tracking>Usage tracking is off. Markline sends no analytics events.</p><button hidden id=consent>Allow anonymous usage counts</button></details>
+<section class="guide" aria-labelledby="guide-heading">
+<h2 id="guide-heading">How to calculate your final grade</h2>
+<p>The final exam contributes a portion of your overall grade. If it is worth 25%, the other 75% comes from coursework you've completed.</p>
+<p class="equation">Required exam score = (target grade − current grade × (1 − exam weight)) ÷ exam weight</p>
+<p>Enter exam weight as a decimal in the formula (25% = 0.25). For example, with a 92% current grade and a 90% target, you need (90 − 92 × 0.75) ÷ 0.25 = <strong>84%</strong> on the exam.</p>
+<h3>What if my final is worth 20%, 30% or 40%?</h3>
+<p>Suppose you currently have 80% and want to finish with 85%. The weight changes the exam score needed:</p>
+<table><thead><tr><th scope="col">Exam weight</th><th scope="col">Score needed</th></tr></thead><tbody><tr><td>20%</td><td>105% (not reachable)</td></tr><tr><td>30%</td><td>96.67%</td></tr><tr><td>40%</td><td>92.5%</td></tr></tbody></table>
+<h3>How do I calculate a weighted grade?</h3>
+<p>Use the <a href="#weighted">weighted grade calculator</a> to enter scores and weights for assignments, tests and projects. Leave upcoming assessments blank, then transfer your current average and remaining weight into the final exam calculator. Learn more in the <a href="weighted-grade-guide/">weighted grade guide</a>.</p>
+<h3>What does a required score above 100% mean?</h3>
+<p>Your goal cannot be reached from the final alone under these inputs. Check for bonus marks, a different grading policy, or set a different target. If the tool says 0%, check whether your course requires a minimum exam mark anyway.</p>
+<h3>Can I track more than one course?</h3>
+<p>Yes. Use the weighted grades tab and add a course. Your course names and marks remain in this browser, so you can return without creating an account.</p>
+</section>
+<details id=privacy><summary>Privacy and usage statistics</summary><p>Grades and course names stay in this browser. Anyone using this browser profile can see them. Use Reset example and delete saved courses to remove them. The share button only sends a link.</p><p id=tracking>Usage tracking is off. Markline sends no analytics events.</p></details>
+<div class="usage-optin" hidden id="usageOptin"><p id="usageText">Optional anonymous usage counts. No grades or course names are included.</p><button id="consent">Allow counts for this visit</button></div>
 <footer>Marks stay in this browser. Sharing sends only the calculator link.<button onclick="print()">Print</button></footer>
 <script>
 const el=id=>document.getElementById(id),defaults=[92,25,90],inputs=[]
@@ -109,24 +128,25 @@ el('copy').onclick=async()=>{
 // Empty until the owner connects a GoatCounter dashboard.
 const siteCode=''
 const traffic=new URLSearchParams(location.search).get('src')
-const source=['instagram','share','qr'].includes(traffic)?traffic:'other'
+let referHost='';try{referHost=new URL(document.referrer).hostname}catch{}
+const source=['instagram','share','qr'].includes(traffic)?traffic:/^(?:[^.]+\.)*instagram\.com$/.test(referHost)?'instagram':'other'
 const seen=new Set()
 let allowed=false
 const enabled=/^[a-z0-9][a-z0-9-]*$/.test(siteCode)&&location.hostname==='lliu123hello.github.io'&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'
 function countUse(action){
- if(!enabled||!allowed||seen.has(action)||!['visit','weighted-use','final-use','share-click','course-add'].includes(action))return
+ if(!enabled||!allowed||seen.has(action)||!['visit','weighted-use','final-use','share-click','course-add','source-instagram','source-share','source-qr','source-other'].includes(action))return
  seen.add(action)
- const params=new URLSearchParams({p:action==='visit'?'/Markline/':action,e:action==='visit'?'0':'1',r:source,rnd:String(Math.random())})
+ const params=new URLSearchParams({p:action==='visit'?'/Markline/':action,e:action==='visit'?'0':'1',rnd:String(Math.random())})
  const pixel=new Image()
  pixel.referrerPolicy='no-referrer'
  pixel.src='https://'+siteCode+'.goatcounter.com/count?'+params
 }
 if(enabled){
  const consent=el('consent')
- consent.hidden=false
- el('tracking').textContent='Optional usage counts send GoatCounter a visit, broad link source and feature clicks. The service receives standard network information including your IP address. No scores, text or full links are sent. Your choice lasts for this page only.'
+ el('usageOptin').hidden=false
+ el('tracking').textContent='Optional usage counts send GoatCounter a visit, broad link source and feature clicks. The service receives standard network information including your IP address; GoatCounter says it does not store IP addresses. No scores, text or full links are sent. Your choice lasts for this page only.'
  consent.textContent='Allow counts for this visit'
- consent.onclick=()=>{allowed=!allowed;consent.textContent=allowed?'Stop usage counts':'Allow counts for this visit';countUse('visit')}
+ consent.onclick=()=>{allowed=!allowed;consent.textContent=allowed?'Stop usage counts':'Allow counts for this visit';el('usageText').textContent=allowed?'Usage counts on for this visit. No grades or course names are included.':'Optional anonymous usage counts. No grades or course names are included.';if(allowed){countUse('visit');countUse('source-'+source)}}
 }
 el('finalPanel').addEventListener('input',()=>countUse('final-use'))
 function mode(){
