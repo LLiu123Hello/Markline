@@ -78,7 +78,7 @@
 <p>Yes. Use the weighted grades tab and add a course. Your course names and marks remain in this browser, so you can return without creating an account.</p>
 </section>
 <details id=privacy><summary>Privacy and usage statistics</summary><p>Grades and course names stay in this browser. Anyone using this browser profile can see them. Use Reset example and delete saved courses to remove them. The share button only sends a link.</p><p id=tracking>Usage tracking is off. Markline sends no analytics events.</p></details>
-<div class="usage-optin" hidden id="usageOptin"><p id="usageText">Optional anonymous usage counts. No grades or course names are included.</p><button id="consent">Allow counts for this visit</button></div>
+<div class="usage-optin" hidden id="usageOptin"><p id="usageText">Optional: send usage counts to GoatCounter for this visit. No grades or course names are included. Standard network information is processed.</p><button id="consent">Allow counts for this visit</button></div>
 <footer>Marks stay in this browser. Sharing sends only the calculator link.<button onclick="print()">Print</button></footer>
 <script>
 const el=id=>document.getElementById(id),defaults=[92,25,90],inputs=[]
@@ -125,8 +125,8 @@ el('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(el('reply').value);el('status').textContent='Copied'}
  catch{el('reply').select();el('status').textContent='Select Copy'}
 }
-// Empty until the owner connects a GoatCounter dashboard.
-const siteCode=''
+// Owner-approved GoatCounter site code. Opt-in only.
+const siteCode='getmarkline'
 const traffic=new URLSearchParams(location.search).get('src')
 let referHost='';try{referHost=new URL(document.referrer).hostname}catch{}
 const source=['instagram','share','qr'].includes(traffic)?traffic:/^(?:[^.]+\.)*instagram\.com$/.test(referHost)?'instagram':'other'
@@ -146,7 +146,7 @@ if(enabled){
  el('usageOptin').hidden=false
  el('tracking').textContent='Optional usage counts send GoatCounter a visit, broad link source and feature clicks. The service receives standard network information including your IP address; GoatCounter says it does not store IP addresses. No scores, text or full links are sent. Your choice lasts for this page only.'
  consent.textContent='Allow counts for this visit'
- consent.onclick=()=>{allowed=!allowed;consent.textContent=allowed?'Stop usage counts':'Allow counts for this visit';el('usageText').textContent=allowed?'Usage counts on for this visit. No grades or course names are included.':'Optional anonymous usage counts. No grades or course names are included.';if(allowed){countUse('visit');countUse('source-'+source)}}
+ consent.onclick=()=>{allowed=!allowed;consent.textContent=allowed?'Stop usage counts':'Allow counts for this visit';el('usageText').textContent=allowed?'Usage counts on for this visit. No grades or course names are included.':'Optional: send usage counts to GoatCounter for this visit. No grades or course names are included. Standard network information is processed.';if(allowed){countUse('visit');countUse('source-'+source)}}
 }
 el('finalPanel').addEventListener('input',()=>countUse('final-use'))
 function mode(){
